@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinsel — Rescue your week</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✳</text></svg>">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo">✳</span> tinsel<span class="brand-dot">.</span></a>
+  <span class="top-note">A personal agent for weeks that don't go to plan</span>
+  <div class="top-actions">
+    <button id="sweater" class="ghost" aria-pressed="false">☃ Sweater mode</button>
+    <button id="import" class="ghost">Import</button>
+    <a class="button ghost" href="/api/export.ics">Export calendar ↗</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="live-dot"></span><span id="runtime">Loading…</span><span class="sep">/</span><span id="week-label"></span></div>
+      <h1>Plans change.<br><em>Your week can keep up.</em></h1>
+    </div>
+    <div class="stats">
+      <div><strong id="stat-tasks">–</strong><span>Open tasks</span></div>
+      <div><strong id="stat-hours">–</strong><span>Hours planned</span></div>
+      <div><strong id="stat-missing">–</strong><span>Need a home</span></div>
+    </div>
+  </section>
+
+  <section id="preview" class="preview hidden" aria-live="polite">
+    <div class="preview-head">
+      <div><span class="eyebrow">REHEARSAL · NOT SAVED YET</span><h2>Pick the week you'd rather have.</h2></div>
+      <div class="actions"><button id="discard" class="ghost light">Discard</button><button id="apply" class="cream">Apply this plan →</button></div>
+    </div>
+    <div class="options" id="options"></div>
+    <div id="warnings"></div>
+    <div class="diff-row"><div id="changes" class="changes"></div><button id="show-current" class="text-light">View current week</button></div>
+  </section>
+
+  <div class="layout">
+    <div class="main-col">
+      <section class="card calendar-card">
+        <div class="card-head">
+          <div class="cal-title"><h2 id="cal-title">Your week</h2><span class="muted" id="cal-sub">UTC+8</span></div>
+          <div class="actions"><button id="undo" class="small ghost">↶ Undo</button><button id="add" class="small dark">+ Add task</button></div>
+        </div>
+        <div class="legend"><span><i class="work"></i>Work</span><span><i class="study"></i>Study</span><span><i class="personal"></i>Personal</span><span><i class="fixed-key"></i>Fixed event</span><span><i class="changed-key"></i>Preview change</span><label class="weekend"><input type="checkbox" id="weekend"> Show weekend</label></div>
+        <div class="calendar-scroll"><div id="calendar" class="calendar"></div></div>
+        <div id="missing" class="missing"></div>
+      </section>
+      <div class="lower">
+        <section class="card memory">
+          <div class="card-head"><h3>What I remember</h3><span class="tiny muted">Saved on disk</span></div>
+          <div id="memories"></div>
+          <div class="pref-actions"><button class="small ghost" id="prefs">Edit working hours</button><button class="small ghost" id="clear">Start from scratch</button><button class="small ghost" id="reset">Sample week</button></div>
+        </section>
+        <section class="card history">
+          <div class="card-head"><h3>Approved changes</h3><span class="tiny muted" id="version"></span></div>
+          <div id="history"></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="card agent">
+      <div class="agent-head">
+        <div class="avatar">✳</div>
+        <div><h2>Tell me what happened.</h2><p id="engine">Loading agent…</p></div>
+      </div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="suggestions">
+        <span class="tiny muted">TRY A DISRUPTION</span>
+        <button data-prompt="Block Monday 09:00-12:00 for dentist and travel">I lost Monday morning <span>↗</span></button>
+        <button data-prompt="Add: Record project video, 2 hours, due Thursday, high; Add: Publish release notes, 30 minutes, due Friday, after Record project video">Add a task + a follow-up <span>↗</span></button>
+        <button data-prompt="I prefer working in the afternoon">Move focus to afternoons <span>↗</span></button>
+      </div>
+      <form id="chat-form">
+        <textarea id="message" aria-label="Message Tinsel" placeholder="Wednesday afternoon is gone. Can you save the rest of my week?" maxlength="2000" rows="3"></textarea>
+        <div class="composer-bottom"><span class="tiny muted">Every change needs your approval</span><button class="send" id="send" aria-label="Send message">↑</button></div>
+      </form>
+      <div class="connector-strip" id="connectors"></div>
+    </aside>
+  </div>
+  <footer><span>✳ Built for Fly.io Hack-mas 2026</span><span>Persistent memory · Reversible plans · No provider keys in the app</span></footer>
+</main>
+
+<dialog id="dialog"><div id="dialog-body"></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
